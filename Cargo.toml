@@ -1,0 +1,17 @@
+[package]
+name = "sigmaos-dpkg-md5sums"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "dpkg-md5sums-compatible DEBIAN/md5sums generator"
+
+[lib]
+name = "sigmaos_dpkg_md5sums"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dpkg-md5sums"
+path = "src/main.rs"
+
+[dependencies]
+md-5 = "0.10"

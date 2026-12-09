@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-dpkg-md5sums"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "dpkg-md5sums-compatible DEBIAN/md5sums generator"
+upstream = []
+
+[contract]
+provides = ["dpkg-md5sums", "sigmaos-dpkg-md5sums"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "exclude-file support, --rootdir, root-owned uid/gid recording"
