@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~496 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** Add -c check mode and --exclude glob filtering (2026-12-09)
-- **Working tree:** clean
+- **Last commit:** Refresh AI-AGENT-STATUS.md (2026-12-09)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
