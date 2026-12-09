@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-md5sums
 - **Description:** dpkg-md5sums-compatible DEBIAN/md5sums generator
-- **Implementation:** Rust crate — 2 source file(s), ~162 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~496 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** Add -c check mode and --exclude glob filtering (2026-12-09)
+- **Working tree:** clean
 
 ## Connection status
 
