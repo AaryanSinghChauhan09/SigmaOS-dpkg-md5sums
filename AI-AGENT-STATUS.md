@@ -11,21 +11,24 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~162 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** log: dpkg-checkbuilddeps (3 minutes ago)
-- **Working tree:** 87 uncommitted change(s)
+- **Last commit:** dpkg-md5sums: DEBIAN/md5sums generator (9 minutes ago)
+- **Working tree:** clean
 
 ## Connection status
 
-- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-changelog.git
+- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-md5sums.git
 - **Unpushed commits:** 0
-- **Registry:** NOT in COMPONENTS.toml
+- **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** dpkg-md5sums, sigmaos-dpkg-md5sums
 - **Depends on:** —
 
 ## AI agent rules for future development
 
-Inspired by: SigmaOS fleet conventions (distro-grade engineering discipline)
+Inspired by: dpkg-md5sums (dpkg-dev)
+- Study the named open-source counterpart(s) for interface,
+  edge-case, and packaging conventions; adopt what fits SigmaOS
+  identity and record deliberate divergences in the wiki.
 Fleet-wide rules (apply to every change in this repo):
 
 - SigmaOS-native code and docs only — no upstream project references;
