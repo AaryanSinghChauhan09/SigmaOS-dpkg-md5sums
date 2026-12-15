@@ -307,7 +307,7 @@ mod tests {
         fs::write(d.join("sub/nested.txt"), b"nested").unwrap();
         std::os::unix::fs::symlink("usr.txt", d.join("link")).unwrap();
 
-        let e = generate(&[d.clone()]).unwrap();
+        let e = generate(std::slice::from_ref(&d)).unwrap();
         assert_eq!(e.len(), 2);
         assert!(e.iter().all(|x| !x.path.contains("DEBIAN")));
         assert!(e.iter().all(|x| x.path != "link"));
@@ -321,7 +321,7 @@ mod tests {
         fs::write(d.join("usr/a.txt"), b"aaa").unwrap();
         fs::write(d.join("usr/b.txt"), b"bbb").unwrap();
 
-        let entries = generate(&[d.clone()]).unwrap();
+        let entries = generate(std::slice::from_ref(&d)).unwrap();
         let text = render(&entries);
         let parsed = parse_md5sums(&text);
         assert_eq!(parsed.len(), entries.len());
@@ -368,7 +368,7 @@ mod tests {
         fs::write(d.join("skipme/b.txt"), b"b").unwrap();
         fs::write(d.join("top.txt"), b"t").unwrap();
 
-        let e = generate_excluding(&[d.clone()], &["skipme/*".to_string()]).unwrap();
+        let e = generate_excluding(std::slice::from_ref(&d), &["skipme/*".to_string()]).unwrap();
         assert_eq!(e.len(), 2);
         assert!(e.iter().any(|x| x.path == "keep/a.txt"));
         assert!(e.iter().any(|x| x.path == "top.txt"));
