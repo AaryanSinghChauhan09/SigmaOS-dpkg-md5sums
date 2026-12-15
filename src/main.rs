@@ -9,13 +9,16 @@ use std::io::Read;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+const USAGE: &str = "usage: dpkg-md5sums [-c|--check] [-e PATTERN]... [-o FILE] [FILE|DIR...]";
+
 fn usage() -> ! {
-    eprintln!("usage: dpkg-md5sums [-c|--check] [-e PATTERN]... [-o FILE] [FILE|DIR...]");
-    eprintln!("Generate mode: scans DIR(s) (default: .) and prints an md5sums");
-    eprintln!("file listing every regular file except those under DEBIAN/.");
-    eprintln!("Check mode (-c): verifies files listed in the md5sums file(s)");
-    eprintln!("given as arguments (or stdin with '-'), relative to the cwd.");
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn main() -> ExitCode {
@@ -29,7 +32,7 @@ fn main() -> ExitCode {
             "-o" | "--output" => out = Some(PathBuf::from(args.next().unwrap_or_else(|| usage()))),
             "-e" | "--exclude" => excludes.push(args.next().unwrap_or_else(|| usage())),
             "-c" | "--check" => check_mode = true,
-            "-h" | "--help" => usage(),
+            "-h" | "--help" => help(),
             s if s.starts_with('-') && s != "-" => usage(),
             s => roots.push(PathBuf::from(s)),
         }
