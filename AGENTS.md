@@ -18,3 +18,7 @@ cargo fmt --check
 - Tests follow AAA pattern.
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
 - NO DEMO & NO STUB — real working code only.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-md5sums-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
