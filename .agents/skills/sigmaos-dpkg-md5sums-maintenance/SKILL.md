@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-md5sums-maintenance
-description: Maintain SigmaOS-dpkg-md5sums (system): dpkg-md5sums-compatible DEBIAN/md5sums generator
+description: "Maintain SigmaOS-dpkg-md5sums (system): dpkg-md5sums-compatible DEBIAN/md5sums generator"
 ---
 
 # SigmaOS-dpkg-md5sums Maintenance & Parity Skill
