@@ -1,6 +1,18 @@
-# SigmaOS-dpkg-md5sums
-SigmaOS component. GPL-3.0-or-later. Rolling release.
-No unsafe code. AAA tests. No secrets in code.
+# SigmaOS-dpkg-md5sums Wiki
+
+Welcome to the SigmaOS-dpkg-md5sums documentation.
+
+dpkg-md5sums-compatible DEBIAN/md5sums generator.
+
+## Pages
+
+- [dpkg-md5sums_Wiki](dpkg-md5sums_Wiki.md)
+
+## Quick links
+
+- [README](../README.md) — quick-start and usage
+- [COMPONENT.toml](../COMPONENT.toml) — SigmaOS component metadata
+- [STATUS.md](../STATUS.md) — component status and agent notes
 
 ## Debian-track readiness
 
