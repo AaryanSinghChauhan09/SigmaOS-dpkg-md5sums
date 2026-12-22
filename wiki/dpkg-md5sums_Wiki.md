@@ -6,7 +6,7 @@ dpkg-md5sums-compatible DEBIAN/md5sums generator
 
 SigmaOS-dpkg-md5sums is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `dpkg-md5sums` `sigmaos-dpkg-md5sums`
+**Provides:** `dpkg-md5sums`, `sigmaos-dpkg-md5sums`
 
 **Depends on:** (none)
 
