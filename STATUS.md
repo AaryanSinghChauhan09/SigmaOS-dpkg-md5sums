@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  dpkg-md5sums  sigmaos-dpkg-md5sums
+- Provides:  `dpkg-md5sums`, `sigmaos-dpkg-md5sums`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
