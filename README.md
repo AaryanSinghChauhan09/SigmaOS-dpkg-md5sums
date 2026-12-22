@@ -1,18 +1,43 @@
 # SigmaOS-dpkg-md5sums
-SigmaOS component. License: GPL-3.0-or-later. Rolling release.
-## Build
-```sh
-cargo build && cargo test
-```
-## Packaging
 
-`scripts/build-deb.sh` builds the binary with cargo and packs it as
-`sigmaos-dpkg-md5sums_<ver>_<arch>.deb` via `dpkg-deb` for the SigmaOS Debian
-overlay (`SigmaOS-pkgs-deb`, suite `trixie-sigmaos`). The binary
-installs as `/usr/bin/sigmaos-dpkg-md5sums` — never the upstream archive name — so
-it cannot collide with the corresponding Debian package.
-`tests/build-deb.sh` verifies the package. Flags: `--debug`,
-`--output=DIR`, `--version=VER` (default `0.1.0-1` from `Cargo.toml`).
+> `dpkg-md5sums`-compatible `DEBIAN/md5sums` generator
+
+Creates the `DEBIAN/md5sums` file inside a built `.deb` — one
+`<md5>  <path>` line per shipped file — exactly as `dpkg-deb`/`dpkg` expect.
+
+## Details
+
+- **Kind:** binary + library (`sigmaos-dpkg-md5sums`)
+- **Language:** Rust
+- **Maturity:** Implemented — `cargo test`; `tests/build-deb.sh` PASS
+- **License:** GPL-3.0-or-later
+
+## Build & Test
+
+```sh
+cargo build --release
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+tests/build-deb.sh
+```
+
+## Usage
+
+```sh
+sigmaos-dpkg-md5sums [--rootdir DIR] [--output FILE] [--exclude PATTERN] <dir>
+sigmaos-dpkg-md5sums --check <package.deb>
+```
+
+Generates md5sums for a package tree; `--check` verifies them against an
+installed or unpacked package. See `--help` for the full option set.
+
+## What's next
+
+`exclude-file` support, `--rootdir`, root-owned uid/gid recording — see
+`COMPONENT.toml`.
 
 ## See Also
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
+
+- [SigmaOS-dpkg-query](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-query)
+- [SigmaOS-deb-to-pkg](https://github.com/AaryanSinghChauhan09/SigmaOS-deb-to-pkg)
