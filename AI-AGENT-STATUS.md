@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-md5sums
 - **Description:** dpkg-md5sums-compatible DEBIAN/md5sums generator
-- **Implementation:** Rust — 3 source file(s), ~558 LOC + 3 shell script(s), ~204 LOC
+- **Implementation:** Rust — 3 source file(s), ~558 LOC + 3 shell script(s), ~205 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: sync wiki provides from component contract (2026-12-22)
+- **Last commit:** fix: define root before repo_of so check resolves deps under set -u (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
