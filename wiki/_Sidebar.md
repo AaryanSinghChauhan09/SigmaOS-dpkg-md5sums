@@ -1,6 +1,6 @@
 ## SigmaOS-dpkg-md5sums
 
-- [Home](Home.md) — SigmaOS-dpkg-md5sums Wiki
+- [Home](Home.md)
 - [dpkg-md5sums_Wiki](dpkg-md5sums_Wiki.md) — SigmaOS-dpkg-md5sums Component Wiki
 
 ## Fleet

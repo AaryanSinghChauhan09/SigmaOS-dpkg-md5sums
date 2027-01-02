@@ -1,25 +1,63 @@
-# SigmaOS-dpkg-md5sums Wiki
+# SigmaOS-dpkg-md5sums
 
-Welcome to the SigmaOS-dpkg-md5sums documentation.
+dpkg-md5sums-compatible DEBIAN/md5sums generator
 
-dpkg-md5sums-compatible DEBIAN/md5sums generator.
+**Status:** Implemented · stability `beta` · rust · GPL-3.0-or-later
 
-## Pages
+## Component Contract
 
-- [dpkg-md5sums_Wiki](dpkg-md5sums_Wiki.md)
+- **Provides:** `dpkg-md5sums`, `sigmaos-dpkg-md5sums`
+- **Depends on:** none declared
+- **Test evidence:** `cargo test; tests/build-deb.sh PASS`
+- **Next milestone:** exclude-file support, --rootdir, root-owned uid/gid recording
 
-## Quick links
+## Overview
 
-- [README](../README.md) — quick-start and usage
-- [COMPONENT.toml](../COMPONENT.toml) — SigmaOS component metadata
-- [STATUS.md](../STATUS.md) — component status and agent notes
+> `dpkg-md5sums`-compatible `DEBIAN/md5sums` generator
 
-## Debian-track readiness
+Creates the `DEBIAN/md5sums` file inside a built `.deb` — one
+`<md5>  <path>` line per shipped file — exactly as `dpkg-deb`/`dpkg` expect.
 
-Ships as a `sigmaos-*` `.deb` in the `trixie-sigmaos` apt overlay
-(`scripts/build-deb.sh`, `deb-lintian` CI gate). Open release gates —
-signed publish via `SigmaOS-pkgs-deb`, HTTPS hosting via
-`SIGMAOS_DEB_REPO_URL`, installed-system `apt install` +
-piuparts/autopkgtest verification — are tracked in `STATUS.md`
-"Debian-track readiness". Fleet release checklist: SigmaOS-meta
-`STATUS.md` "Debian-edition readiness".
+## Details
+
+- **Kind:** binary + library (`sigmaos-dpkg-md5sums`)
+- **Language:** Rust
+- **Maturity:** Implemented — `cargo test`; `tests/build-deb.sh` PASS
+- **License:** GPL-3.0-or-later
+
+## Build & Test
+
+```sh
+cargo build --release
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+tests/build-deb.sh
+```
+
+## Usage
+
+```sh
+sigmaos-dpkg-md5sums [--rootdir DIR] [--output FILE] [--exclude PATTERN] <dir>
+sigmaos-dpkg-md5sums --check <package.deb>
+```
+
+Generates md5sums for a package tree; `--check` verifies them against an
+installed or unpacked package. See `--help` for the full option set.
+
+## What's next
+
+`exclude-file` support, `--rootdir`, root-owned uid/gid recording — see
+`COMPONENT.toml`.
+
+## See Also
+
+- [SigmaOS-dpkg-query](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-query)
+- [SigmaOS-deb-to-pkg](https://github.com/AaryanSinghChauhan09/SigmaOS-deb-to-pkg)
+
+## Links
+
+- [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-md5sums)
+- [README](../README.md) · [AGENTS](../AGENTS.md) · [COMPONENT.toml](../COMPONENT.toml)
+- [SigmaOS Fleet Registry](https://github.com/AaryanSinghChauhan09/SigmaOS)
+- [SigmaOS Documentation](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
