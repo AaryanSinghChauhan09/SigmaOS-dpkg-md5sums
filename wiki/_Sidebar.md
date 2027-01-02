@@ -1,6 +1,7 @@
 ## SigmaOS-dpkg-md5sums
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-dpkg-md5sums — Development Plan
 - [dpkg-md5sums_Wiki](dpkg-md5sums_Wiki.md) — SigmaOS-dpkg-md5sums Component Wiki
 
 ## Fleet
